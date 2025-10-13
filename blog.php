@@ -6,9 +6,7 @@ error_reporting(E_ALL);
 //include 'connexion_db.php'; // si le fichier n'existe pas => pas d'erreur.
 require 'connexion_db.php'; // si le fichier n'existe pas => fatal error.
 
-/**
- * @var $pdo PDO
- */
+
 
 //récuperer tous les articles trié par ordre de création
 $requete = $pdo->query("SELECT * FROM articles ORDER BY date_creation DESC");
@@ -57,6 +55,16 @@ $requete = $pdo->query("SELECT * FROM articles ORDER BY date_creation DESC");
             ?>
         </div>
         <div>
+            <form action="modifier_article.php" method="post">
+                <input type="hidden" name="id" value="<?php echo $article['id'] ?>">
+                <button type="submit" style="font-weight: bold;">
+                    Modifier l'article
+                </button>
+            </form>
+
+        </div>
+        
+        <div>
             <form action="supprimer_article.php" method="post">
                 <input type="hidden" name="id" value="<?php echo $article['id'] ?>">
                 <button type="submit" style="font-weight: bold;color: red">
@@ -65,6 +73,7 @@ $requete = $pdo->query("SELECT * FROM articles ORDER BY date_creation DESC");
             </form>
 
         </div>
+
     </article>
     <hr>
 <?php endwhile; ?>

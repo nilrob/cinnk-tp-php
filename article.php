@@ -9,7 +9,6 @@ require 'connexion_db.php';
 
 // recuperer l'article
 
-/** @var PDO $pdo */
 $requete = $pdo->prepare("SELECT * FROM articles WHERE id = ?");
 $requete->execute([$_GET['id']]);
 $article = $requete->fetch(PDO::FETCH_ASSOC);

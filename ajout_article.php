@@ -5,7 +5,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!empty($_POST['titre']) && !empty($_POST['contenu'])) {
         //ajout a la bdd
         require 'connexion_db.php';
-        /** @var PDO $pdo */
+
 
         //preparation de la requete pour eviter les injections sql
         $requete = $pdo->prepare("INSERT INTO articles (titre,contenu) VALUES  (?, ?)");

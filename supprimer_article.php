@@ -7,7 +7,6 @@ if($_SERVER['REQUEST_METHOD'] !== 'POST' || !isset($_POST['id']) || !is_numeric(
 
 require 'connexion_db.php';
 
-/** @var PDO $pdo */
 
 //on fait la requete pour delete
 $requete = $pdo->prepare("DELETE FROM articles WHERE id = ?");
