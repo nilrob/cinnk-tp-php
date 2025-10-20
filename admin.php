@@ -1,3 +1,13 @@
+<!-- CREATE TABLE messages (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  nom VARCHAR(100) NOT NULL,
+  email VARCHAR(255) NOT NULL,
+  contenu TEXT NOT NULL,
+  lu TINYINT(1) NOT NULL DEFAULT 0,
+  date_reception DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+) -->
+
+
 <?php
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
