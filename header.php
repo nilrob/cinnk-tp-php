@@ -18,15 +18,18 @@ if (session_status() === PHP_SESSION_NONE) {
 <body>
 <nav>
     <a href="blog.php">Accueil</a>
+    <a href="contact.php">Contact</a>
 
     <?php if (isset($_SESSION['est_connecte']) &&  $_SESSION['est_connecte']): ?>
         <a href="ajout_article.php">Ajouter un article</a>
+        <a href="admin.php">Admin</a>
         <a href="deconnexion.php">Déconnexion</a>
         <p>
             Bonjour <?php echo $_SESSION['pseudo']; ?>
         </p>
     <?php else: ?>
         <a href="connexion.php">Connexion</a>
+        <a href="inscription.php">S'inscrire</a>
     <?php endif; ?>
 
 </nav>

@@ -59,3 +59,10 @@ if (!empty($erreur)) {
 <?php
 include 'footer.php';
 ?>
+
+<?php
+if (!empty($_SESSION['flash_success'])) {
+    echo "<script>alert('".addslashes($_SESSION['flash_success'])."');</script>";
+    unset($_SESSION['flash_success']);
+}
+?>
