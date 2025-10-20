@@ -6,9 +6,6 @@ error_reporting(E_ALL);
 //include 'connexion_db.php'; // si le fichier n'existe pas => pas d'erreur.
 require 'connexion_db.php'; // si le fichier n'existe pas => fatal error.
 
-/**
- * @var $pdo PDO
- */
 
 //récuperer tous les articles trié par ordre de création
 $requete = $pdo->query("SELECT * FROM articles ORDER BY date_creation DESC");
